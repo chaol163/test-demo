@@ -17,6 +17,7 @@
 package org.example.testdemo.demos.web;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -66,11 +67,16 @@ public class BasicController {
         user.setAge(18);
     }
 
-    @RequestMapping(method = RequestMethod.POST)
-    public void updateUser(@RequestParam(name = "name", defaultValue = "unknown user") String name
+    @RequestMapping(method = {RequestMethod.GET,RequestMethod.POST})
+    public void addAndUser(@RequestParam(name = "name", defaultValue = "unknown user") String name
             , @RequestParam(name = "age", defaultValue = "12") Integer age, User user) {
         user.setName("zhangsan");
         user.setAge(18);
-        System.out.println("用户修改完成");
+        if (true){
+            System.out.println("新建用户成功");
+        }else{
+            System.out.println("用户修改完成");
+        }
+
     }
 }
